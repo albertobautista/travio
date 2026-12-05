@@ -1,4 +1,5 @@
 import { ArrowRight, Scale } from "lucide-react";
+import Link from "next/link";
 
 import { SettleButton } from "@/components/budget/settle-button";
 import { TransferRow } from "@/components/budget/transfer-row";
@@ -25,6 +26,7 @@ export function Balances({
   unconverted,
   alsoIn,
   editable,
+  simplified,
 }: {
   tripId: string;
   currency: string;
@@ -37,6 +39,8 @@ export function Balances({
   /** The amount in "Tu moneda" ("≈ $1,200 MXN"), or null when it doesn't apply. */
   alsoIn: (cents: number) => string | null;
   editable: boolean;
+  /** The trip's "Simplificar cuentas": fewest payments, or each pays whoever paid for them. */
+  simplified: boolean;
 }) {
   const money = (cents: number) => formatMoney(cents, currency);
   const byId = new Map(travelers.map((t) => [t.id, t]));
@@ -101,7 +105,22 @@ export function Balances({
       </p>
 
       <div className="flex flex-col gap-2 rounded-2xl border bg-card p-3">
-        <h3 className="text-sm font-semibold">Para quedar a mano</h3>
+        <div className="flex flex-col gap-0.5">
+          <h3 className="text-sm font-semibold">Para quedar a mano</h3>
+          <p className="text-xs text-muted-foreground">
+            {simplified
+              ? "Cuentas simplificadas: lo que se deben entre varios se junta en menos pagos."
+              : "Sin simplificar: cada quien le paga a quien pagó por él."}
+            {editable && (
+              <>
+                {" "}
+                <Link href={`/viajes/${tripId}/editar`} className="font-medium text-primary-text underline-offset-2 hover:underline">
+                  Cambiar
+                </Link>
+              </>
+            )}
+          </p>
+        </div>
         {transfers.length === 0 ? (
           <p className="flex items-center gap-2 text-sm text-muted-foreground">
             <Scale className="size-4 text-success" aria-hidden="true" />

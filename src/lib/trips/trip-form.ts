@@ -8,7 +8,7 @@ import { DEFAULT_CURRENCY, isOfferedCurrency } from "./currencies";
  * so browser-side checks are only a convenience.
  */
 
-export type TripField = "name" | "start_date" | "end_date" | "currency" | "budget_amount" | "description" | "ai_enabled";
+export type TripField = "name" | "start_date" | "end_date" | "currency" | "budget_amount" | "description" | "ai_enabled" | "simplify_debts";
 export type TripFormValues = Record<TripField, string>;
 
 export type TripFormState =
@@ -37,6 +37,8 @@ export type TripFormData = {
    * alone, so an editor saving the form doesn't turn AI off.
    */
   ai_enabled?: boolean;
+  /** Cuentas: fewest payments (true) or each pays whoever paid for them. Absent = left alone. */
+  simplify_debts?: boolean;
 };
 
 const MAX_NAME = 120;
@@ -62,9 +64,11 @@ export function parseTripForm(
     budget_amount: String(formData.get("budget_amount") ?? "").trim(),
     description: String(formData.get("description") ?? "").trim(),
     ai_enabled: formData.get("ai_enabled") === "on" ? "on" : "",
+    simplify_debts: formData.get("simplify_debts") === "on" ? "on" : "",
   };
   // The hidden marker says the switch was on the form (an unchecked checkbox sends nothing).
   const hasAiSwitch = formData.get("ai_enabled_field") === "1";
+  const hasSimplifySwitch = formData.get("simplify_debts_field") === "1";
 
   const fieldErrors: Partial<Record<TripField, string>> = {};
 
@@ -106,6 +110,7 @@ export function parseTripForm(
       budget_amount: budget,
       description: values.description || null,
       ...(hasAiSwitch ? { ai_enabled: values.ai_enabled === "on" } : {}),
+      ...(hasSimplifySwitch ? { simplify_debts: values.simplify_debts === "on" } : {}),
     },
   };
 }

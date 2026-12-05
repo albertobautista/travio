@@ -77,6 +77,48 @@ describe("computeBalances", () => {
     });
     expect(transfers).toEqual([]);
   });
+
+  describe("without simplifying", () => {
+    // Alberto paid 900 for the three, Isra paid 300 for the three.
+    const expenses = [expense("renta", 900, "MXN", "alberto"), expense("gasolina", 300, "MXN", "isra")];
+    const travelerIds = ["alberto", "isra", "maru"];
+
+    it("each one pays whoever paid for them, and pairs cancel out", () => {
+      const { transfers } = computeBalances({ travelerIds, expenses, settlements: [], tripCurrency: "MXN", rates: new Map(), simplify: false });
+      // Maru owes Alberto 300 and Isra 100; Isra owes Alberto 300 − 100 = 200.
+      expect(transfers).toEqual([
+        { from: "maru", to: "alberto", amount: 30000 },
+        { from: "isra", to: "alberto", amount: 20000 },
+        { from: "maru", to: "isra", amount: 10000 },
+      ]);
+    });
+
+    it("simplified, nobody pays Isra (same balances, fewer payments)", () => {
+      const { transfers } = computeBalances({ travelerIds, expenses, settlements: [], tripCurrency: "MXN", rates: new Map() });
+      expect(transfers.every((t) => t.to === "alberto")).toBe(true);
+      expect(transfers.length).toBe(2);
+    });
+
+    it("payments in and out add up to each balance, after recorded payments", () => {
+      const { balances, transfers } = computeBalances({
+        travelerIds,
+        expenses,
+        // Paid following the simplified suggestion: Maru paid Alberto more than she owed him directly.
+        settlements: [{ id: "s", from_traveler: "maru", to_traveler: "alberto", amount: 400, currency: "MXN" }],
+        tripCurrency: "MXN",
+        rates: new Map(),
+        simplify: false,
+      });
+      const net = new Map(balances.map((b) => [b.travelerId, b.balance]));
+      for (const t of transfers) {
+        net.set(t.from, net.get(t.from)! + t.amount);
+        net.set(t.to, net.get(t.to)! - t.amount);
+      }
+      expect([...net.values()]).toEqual([0, 0, 0]);
+      // Alberto now owes Maru the extra 100 she sent him.
+      expect(transfers).toContainEqual({ from: "alberto", to: "maru", amount: 10000 });
+    });
+  });
 });
 
 describe("settleUp", () => {

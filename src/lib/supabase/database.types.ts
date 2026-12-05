@@ -672,13 +672,13 @@ isOneToOne: false
                   ]
                 },"trips": {
                   Row: {
-                    "ai_enabled": boolean,"budget_amount": number | null,"cover_image_path": string | null,"created_at": string,"created_by": string | null,"currency": string,"description": string | null,"end_date": string | null,"id": string,"name": string,"share_code": string,"start_date": string | null,"updated_at": string
+                    "ai_enabled": boolean,"budget_amount": number | null,"cover_image_path": string | null,"created_at": string,"created_by": string | null,"currency": string,"description": string | null,"end_date": string | null,"id": string,"name": string,"share_code": string,"simplify_debts": boolean,"start_date": string | null,"updated_at": string
                   }
                   Insert: {
-                    "ai_enabled"?: boolean,"budget_amount"?: number | null,"cover_image_path"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"description"?: string | null,"end_date"?: string | null,"id"?: string,"name": string,"share_code"?: string,"start_date"?: string | null,"updated_at"?: string
+                    "ai_enabled"?: boolean,"budget_amount"?: number | null,"cover_image_path"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"description"?: string | null,"end_date"?: string | null,"id"?: string,"name": string,"share_code"?: string,"simplify_debts"?: boolean,"start_date"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "ai_enabled"?: boolean,"budget_amount"?: number | null,"cover_image_path"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"description"?: string | null,"end_date"?: string | null,"id"?: string,"name"?: string,"share_code"?: string,"start_date"?: string | null,"updated_at"?: string
+                    "ai_enabled"?: boolean,"budget_amount"?: number | null,"cover_image_path"?: string | null,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"description"?: string | null,"end_date"?: string | null,"id"?: string,"name"?: string,"share_code"?: string,"simplify_debts"?: boolean,"start_date"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {

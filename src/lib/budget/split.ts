@@ -85,16 +85,24 @@ export function computeBalances({
   settlements,
   tripCurrency,
   rates,
+  simplify = true,
 }: {
   travelerIds: string[];
   expenses: SplitExpense[];
   settlements: Settlement[];
   tripCurrency: string;
   rates: Map<string, number>;
+  /**
+   * true (the trip's default): the fewest payments, so someone may pay a
+   * person who never paid for them (like Splitwise's "simplify debts").
+   * false: each one pays whoever paid for them, pair by pair.
+   */
+  simplify?: boolean;
 }) {
   const people = new Map<string, PersonBalance>(
     travelerIds.map((id) => [id, { travelerId: id, paid: 0, owed: 0, settled: 0, balance: 0 }]),
   );
+  const pairs = new PairDebts();
   /** Expenses left out, and why. */
   let withoutPayer = 0;
   const unconverted = new Set<string>();
@@ -111,7 +119,10 @@ export function computeBalances({
       continue;
     }
     payer.paid += total;
-    for (const [id, part] of expenseParts(e, total, travelerIds)) people.get(id)!.owed += part;
+    for (const [id, part] of expenseParts(e, total, travelerIds)) {
+      people.get(id)!.owed += part;
+      if (id !== payer.travelerId) pairs.add(id, payer.travelerId, part);
+    }
   }
 
   for (const s of settlements) {
@@ -125,10 +136,43 @@ export function computeBalances({
     if (!from || !to) continue;
     from.settled += amount;
     to.settled -= amount;
+    // A payment lowers what `from` owes `to` (or makes `to` owe it back).
+    pairs.add(from.travelerId, to.travelerId, -amount);
   }
 
   const balances = [...people.values()].map((p) => ({ ...p, balance: p.paid - p.owed + p.settled }));
-  return { balances, transfers: settleUp(balances), withoutPayer, unconverted: [...unconverted].sort() };
+  const transfers = simplify ? settleUp(balances) : pairs.transfers();
+  return { balances, transfers, withoutPayer, unconverted: [...unconverted].sort() };
+}
+
+/**
+ * What each pair owes each other, without passing debts along: if Isra paid
+ * the gas for everyone, everyone owes Isra their part, even when Isra owes
+ * someone else more. Both directions of a pair cancel out, so each pair ends
+ * in at most one payment. Each person's payments in and out still add up to
+ * their balance, same as with settleUp, just in more (smaller) payments.
+ */
+class PairDebts {
+  /** "a|b" (a < b) → cents a owes b; negative = b owes a. */
+  private net = new Map<string, number>();
+
+  add(from: string, to: string, amount: number) {
+    if (from === to || amount === 0) return;
+    const [a, b, sign] = from < to ? [from, to, 1] : [to, from, -1];
+    const key = `${a}|${b}`;
+    this.net.set(key, (this.net.get(key) ?? 0) + sign * amount);
+  }
+
+  /** Largest first. */
+  transfers(): Transfer[] {
+    const out: Transfer[] = [];
+    for (const [key, amount] of this.net) {
+      const [a, b] = key.split("|");
+      if (amount > 0) out.push({ from: a, to: b, amount });
+      else if (amount < 0) out.push({ from: b, to: a, amount: -amount });
+    }
+    return out.sort((x, y) => y.amount - x.amount);
+  }
 }
 
 /**
