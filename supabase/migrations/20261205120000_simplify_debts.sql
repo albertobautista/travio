@@ -6,8 +6,11 @@
 --
 -- A setting of the trip, so the whole group sees the same payments. Same
 -- permissions as the rest of the row: owners and editors (trips RLS).
+--
+-- "if not exists" so it can also be run by hand in the SQL Editor first, and
+-- a later `supabase db push` still goes through.
 
-alter table public.trips add column simplify_debts boolean not null default true;
+alter table public.trips add column if not exists simplify_debts boolean not null default true;
 
 comment on column public.trips.simplify_debts is
   'Cuentas: true = fewest payments (debts passed along), false = each pays whoever paid for them.';
