@@ -66,6 +66,7 @@ export default async function EditTripPage({ params, searchParams }: PageProps<"
             budget_amount: trip.budget_amount === null ? "" : String(trip.budget_amount),
             description: trip.description ?? "",
             ai_enabled: trip.ai_enabled ? "on" : "",
+            simplify_debts: trip.simplify_debts ? "on" : "",
           }}
           showAiSwitch={role === "owner"}
           submitLabel="Guardar cambios"

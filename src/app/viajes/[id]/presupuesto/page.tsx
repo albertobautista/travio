@@ -103,7 +103,14 @@ export default async function BudgetPage({ params, searchParams }: PageProps<"/v
   // Who owes whom (only when there's a group to split with).
   const split =
     travelers.length > 1 && (expenses.length > 0 || settlements.length > 0)
-      ? computeBalances({ travelerIds: travelers.map((t) => t.id), expenses, settlements, tripCurrency: cur, rates })
+      ? computeBalances({
+          travelerIds: travelers.map((t) => t.id),
+          expenses,
+          settlements,
+          tripCurrency: cur,
+          rates,
+          simplify: trip.simplify_debts,
+        })
       : null;
   const allIds = travelers.map((t) => t.id);
   const splitLabel = (e: (typeof expenses)[number]) => {
@@ -436,6 +443,7 @@ export default async function BudgetPage({ params, searchParams }: PageProps<"/v
               unconverted={split.unconverted}
               alsoIn={alsoIn}
               editable={editable}
+              simplified={trip.simplify_debts}
             />
             <ShareButton
               title={`Cuentas · ${trip.name}`}

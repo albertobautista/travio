@@ -139,6 +139,14 @@ export function TripForm({
         </p>
       </FormField>
 
+      <SwitchField
+        name="simplify_debts"
+        // On for a new trip, like before this setting existed.
+        defaultChecked={values ? values.simplify_debts === "on" : true}
+        label="Simplificar cuentas"
+        hint="En Cuentas, juntar lo que se deben entre varios en menos pagos, aunque alguien termine pagándole a quien no pagó por él. Apagado, cada quien le paga a quien pagó por él."
+      />
+
       <FormField id="description" label="Notas" error={errors.description}>
         <Textarea
           id="description"
@@ -153,30 +161,12 @@ export function TripForm({
       </FormField>
 
       {showAiSwitch && (
-        <div className="flex flex-col gap-2 rounded-xl border p-3">
-          <input type="hidden" name="ai_enabled_field" value="1" />
-          <label className="flex cursor-pointer items-start gap-3">
-            <input
-              type="checkbox"
-              name="ai_enabled"
-              defaultChecked={values?.ai_enabled === "on"}
-              aria-describedby="ai_enabled-hint"
-              className="peer sr-only"
-            />
-            {/* A switch drawn over the real checkbox (keyboard and screen readers use the checkbox). */}
-            <span
-              aria-hidden="true"
-              className="relative mt-0.5 h-6 w-10 shrink-0 rounded-full bg-muted transition-colors peer-checked:bg-primary peer-focus-visible:ring-3 peer-focus-visible:ring-ring/50 after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:after:translate-x-4"
-            />
-            <span className="flex flex-col gap-0.5">
-              <span className="text-sm font-medium">Ideas con IA para los tiempos libres</span>
-              <span id="ai_enabled-hint" className="text-xs text-muted-foreground">
-                Con Claude (Anthropic). Cuando alguien pide ideas se envían la ciudad, los horarios y los lugares del viaje; nunca documentos
-                ni nombres. Apagado por defecto; solo el propietario puede cambiarlo.
-              </span>
-            </span>
-          </label>
-        </div>
+        <SwitchField
+          name="ai_enabled"
+          defaultChecked={values?.ai_enabled === "on"}
+          label="Ideas con IA para los tiempos libres"
+          hint="Con Claude (Anthropic). Cuando alguien pide ideas se envían la ciudad, los horarios y los lugares del viaje; nunca documentos ni nombres. Apagado por defecto; solo el propietario puede cambiarlo."
+        />
       )}
 
       {state?.error && (
@@ -221,6 +211,29 @@ function FormField({
           {error}
         </p>
       )}
+    </div>
+  );
+}
+
+/** A switch drawn over a real checkbox (keyboard and screen readers use the checkbox). */
+function SwitchField({ name, defaultChecked, label, hint }: { name: string; defaultChecked: boolean; label: string; hint: string }) {
+  return (
+    <div className="flex flex-col gap-2 rounded-xl border p-3">
+      {/* Says the switch was on the form: an unchecked checkbox sends nothing. */}
+      <input type="hidden" name={`${name}_field`} value="1" />
+      <label className="flex cursor-pointer items-start gap-3">
+        <input type="checkbox" name={name} defaultChecked={defaultChecked} aria-describedby={`${name}-hint`} className="peer sr-only" />
+        <span
+          aria-hidden="true"
+          className="relative mt-0.5 h-6 w-10 shrink-0 rounded-full bg-muted transition-colors peer-checked:bg-primary peer-focus-visible:ring-3 peer-focus-visible:ring-ring/50 after:absolute after:top-0.5 after:left-0.5 after:size-5 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:after:translate-x-4"
+        />
+        <span className="flex flex-col gap-0.5">
+          <span className="text-sm font-medium">{label}</span>
+          <span id={`${name}-hint`} className="text-xs text-muted-foreground">
+            {hint}
+          </span>
+        </span>
+      </label>
     </div>
   );
 }

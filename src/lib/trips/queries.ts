@@ -23,7 +23,7 @@ export const getTrip = cache(async (id: string) => {
   const supabase = await createClient();
   const { data } = await supabase
     .from("trips")
-    .select("id, name, description, start_date, end_date, currency, budget_amount, cover_image_path, ai_enabled, share_code")
+    .select("id, name, description, start_date, end_date, currency, budget_amount, cover_image_path, ai_enabled, share_code, simplify_debts")
     .eq("id", id)
     .maybeSingle();
   return data;
