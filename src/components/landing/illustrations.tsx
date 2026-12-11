@@ -1,4 +1,4 @@
-import { BedDouble, Camera, Check, CheckCircle2, CloudOff, Lock, Ticket } from "lucide-react";
+import { BedDouble, Camera, Check, CheckCircle2, CloudOff, Lock, Plane, Ticket } from "lucide-react";
 
 /**
  * Pictures of the app for the landing page, drawn with the app's own tokens
@@ -271,6 +271,70 @@ export function DocumentsCard() {
             <b>Disponibles sin conexión</b> · los 39 están en este teléfono
           </span>
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** A flight's seat map: who sits where, on the generic 3-3 cabin. */
+export function SeatsCard() {
+  const taken: Record<string, keyof typeof avatar> = { "14A": "A", "14B": "S", "14C": "L" };
+  const seat = (row: number, letter: string) => {
+    const who = taken[`${row}${letter}`];
+    return (
+      <span
+        key={letter}
+        className={
+          "flex h-8 flex-1 items-center justify-center rounded-lg border text-[11px] font-bold " +
+          (who ? `border-transparent ${avatar[who]}` : "bg-card")
+        }
+      >
+        {who}
+      </span>
+    );
+  };
+  const traveler = (letter: keyof typeof avatar, name: string, where: string, number: string) => (
+    <div className="flex items-center gap-2.5">
+      <span className={`flex size-[30px] items-center justify-center rounded-full text-xs font-bold ${avatar[letter]}`}>{letter}</span>
+      <span className="flex-1 text-sm">
+        <b>{name}</b> <span className="text-xs text-muted-foreground">· {where}</span>
+      </span>
+      <b className="rounded-md bg-muted px-2 py-0.5 font-mono text-[13px]">{number}</b>
+    </div>
+  );
+  return (
+    <div role="img" aria-label="El plano de asientos de un vuelo, con el asiento de cada viajero" className={`flex w-full max-w-[460px] flex-col gap-3 rounded-[18px] border bg-card p-[18px] ${shadow}`}>
+      <div aria-hidden="true" className="contents">
+        <div className="flex items-center gap-3">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary">
+            <Plane className="size-[18px]" />
+          </span>
+          <span className="flex-1">
+            <b className="font-mono">GDL → CDG</b>
+            <br />
+            <span className="text-xs text-muted-foreground">Vuelo a París · 6 abr · 21:40</span>
+          </span>
+          <span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold text-secondary-foreground">Cabina 3-3</span>
+        </div>
+        <div className="flex flex-col gap-1.5 rounded-xl bg-muted/60 p-3">
+          <div className="flex gap-1.5 text-center font-mono text-[11px] text-muted-foreground">
+            <span className="w-5" />
+            {["A", "B", "C"].map((l) => <span key={l} className="flex-1">{l}</span>)}
+            <span className="w-3" />
+            {["D", "E", "F"].map((l) => <span key={l} className="flex-1">{l}</span>)}
+          </div>
+          {[13, 14, 15].map((row) => (
+            <div key={row} className="flex items-center gap-1.5">
+              <span className="w-5 text-right font-mono text-[11px] text-muted-foreground">{row}</span>
+              {["A", "B", "C"].map((l) => seat(row, l))}
+              <span className="w-3" />
+              {["D", "E", "F"].map((l) => seat(row, l))}
+            </div>
+          ))}
+        </div>
+        {traveler("A", "Ana", "ventana", "14A")}
+        {traveler("S", "Sofía", "en medio", "14B")}
+        {traveler("L", "Luis", "pasillo", "14C")}
       </div>
     </div>
   );
