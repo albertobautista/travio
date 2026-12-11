@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Bell, BedDouble, Check, House, Lock, Map as MapIcon, MapPin, PiggyBank, Plane, Smartphone, Sparkles } from "lucide-react";
 
-import { DocumentsCard, HeroBadges, ItineraryDay, NowNext, PhoneToday, TogetherCards } from "@/components/landing/illustrations";
+import { DocumentsCard, HeroBadges, ItineraryDay, NowNext, PhoneToday, SeatsCard, TogetherCards } from "@/components/landing/illustrations";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
@@ -47,6 +47,7 @@ export default async function Home() {
             <a href="#planifica" className="hover:text-foreground">Planifica</a>
             <a href="#en-el-viaje" className="hover:text-foreground">En el viaje</a>
             <a href="#documentos" className="hover:text-foreground">Documentos</a>
+            <a href="#asientos" className="hover:text-foreground">Asientos</a>
             <a href="#juntos" className="hover:text-foreground">Juntos</a>
           </nav>
           <div className="flex gap-2">
@@ -182,6 +183,26 @@ export default async function Home() {
           visual={<DocumentsCard />}
         />
         <Feature
+          id="asientos"
+          kicker="En el avión"
+          title="¿Ventana o pasillo? Decídanlo antes de abordar."
+          lead="Anota el asiento de cada viajero en el vuelo y todo el grupo ve en el plano quién va junto a quién."
+          points={[
+            [<b key="b">Toca el asiento</b>, " de cada quien en el plano de la cabina, o escríbelo."],
+            [
+              <b key="b">Cualquier avión</b>,
+              ": de un pasillo (",
+              <span key="one" className="whitespace-nowrap">2-2, 3-3</span>,
+              ") o de dos (",
+              <span key="two" className="whitespace-nowrap">2-4-2, 3-3-3, 3-4-3</span>,
+              ").",
+            ],
+            [<b key="b">En la tarjeta del vuelo</b>, " ves un plano pequeño con dónde va cada uno."],
+          ]}
+          visual={<SeatsCard />}
+          reverse
+        />
+        <Feature
           id="juntos"
           kicker="Viajen juntos"
           title="Un solo plan para todo el grupo."
@@ -194,7 +215,6 @@ export default async function Home() {
             [<b key="b">Gastos divididos</b>, " en partes iguales, montos o porcentajes. Ve quién le paga a quién en tu moneda y mándalo al grupo."],
           ]}
           visual={<TogetherCards />}
-          reverse
           className="pb-24 sm:pb-28"
         />
 
