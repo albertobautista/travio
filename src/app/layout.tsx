@@ -5,6 +5,7 @@ import "./globals.css";
 import { OfflineSupport } from "@/components/offline/offline-support";
 import { ThemeSync } from "@/components/theme-sync";
 import { WebAnalytics } from "@/components/web-analytics";
+import { SEASON_SCRIPT } from "@/lib/season";
 import { THEME_SCRIPT } from "@/lib/theme";
 
 const geistSans = Geist({
@@ -45,6 +46,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {/* Before anything paints: light or dark, from the saved choice or the phone's (src/lib/theme.ts). */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        {/* December: the holiday touch (src/lib/season.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: SEASON_SCRIPT }} />
       </head>
       <body className="min-h-full flex flex-col">
         <ThemeSync />

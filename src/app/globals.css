@@ -3,6 +3,8 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+/* Holiday decorations, December 1 to January 6 (src/lib/season.ts). */
+@custom-variant navidad (&:is([data-season="navidad"] *));
 
 @theme inline {
   --color-background: var(--background);
@@ -182,6 +184,7 @@
   --animate-shimmer: shimmer 1.4s linear infinite;
   --animate-pop: pop 400ms var(--ease-out-soft) both;
   --animate-float: float 5s ease-in-out infinite;
+  --animate-snow: snow 20s linear infinite;
 
   @keyframes rise {
     from {
@@ -230,6 +233,18 @@
     }
     50% {
       transform: translateY(-6px);
+    }
+  }
+  /* Holiday snow: each flake's box is as tall as its panel. */
+  @keyframes snow {
+    from {
+      transform: translate(0, -4%);
+    }
+    50% {
+      transform: translate(10px, 48%);
+    }
+    to {
+      transform: translate(0, 100%);
     }
   }
   @keyframes pop {

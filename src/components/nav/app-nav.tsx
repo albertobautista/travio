@@ -22,6 +22,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { SantaHat } from "@/components/season/holiday";
 import type { TripStatus } from "@/lib/trips/dates";
 
 import { MoreSheet, type SheetLink } from "./more-sheet";
@@ -135,8 +136,9 @@ export function DesktopSidebar({
   return (
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col gap-3 border-r bg-card p-4 lg:flex">
       <Link href="/viajes" className="flex items-center gap-2 px-2 text-xl font-bold tracking-tight">
-        <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground" aria-hidden="true">
+        <span className="relative flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground" aria-hidden="true">
           <Plane className="size-4" />
+          <SantaHat />
         </span>
         Travio
       </Link>

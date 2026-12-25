@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plane } from "lucide-react";
 
 import { OfflineHousekeeping } from "@/components/offline/offline-housekeeping";
+import { SantaHat, Snowfall } from "@/components/season/holiday";
 import { safeRedirectPath } from "@/lib/safe-redirect";
 
 import { LoginForm } from "./login-form";
@@ -26,9 +27,11 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       <OfflineHousekeeping />
       <section className="relative flex h-64 shrink-0 flex-col justify-end overflow-hidden bg-primary px-6 pt-10 pb-12 text-primary-foreground lg:h-auto lg:flex-1 lg:justify-center lg:px-16">
         <Plane aria-hidden="true" className="absolute -top-6 -right-10 size-64 rotate-12 text-white/10 lg:top-16 lg:right-10 lg:size-96" strokeWidth={1} />
+        <Snowfall />
         <div className="relative flex animate-rise flex-col gap-1">
-          <span className="mb-3 flex size-12 items-center justify-center rounded-2xl bg-white/15" aria-hidden="true">
+          <span className="relative mb-3 flex size-12 items-center justify-center rounded-2xl bg-white/15" aria-hidden="true">
             <Plane className="size-6" />
+            <SantaHat />
           </span>
           <h1 className="text-4xl font-bold tracking-tight">Travio</h1>
           <p className="text-lg text-white/90">Tu viaje, todo en un lugar.</p>

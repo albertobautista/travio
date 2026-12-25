@@ -86,6 +86,10 @@ Shapes: cards radius 14–18px, buttons 10–12px, chips fully rounded; touch ta
 
 Desktop (revised 2026-10-01, to stop repeating sections): the left sidebar only picks the trip (My trips, a shortcut to the trip in progress's Today, trips grouped by in progress / upcoming / undated / past, New trip, account). Inside a trip, tabs show Overview / Today / Itinerary / Map / Documents plus a "More" menu (Accommodations, Transportation, Saved, Budget, Travelers); the right rail stays.
 
+### Holiday touch (added 2026-12-25)
+
+December 1 to January 6 (device date): a hat on the logo, slow snow on the blue panels (login, landing) and a string of lights on the landing and My Trips. Turns on and off by itself (`src/lib/season.ts`, `navidad:` variant, `src/components/season/holiday.tsx`). The screens used during a trip stay undecorated.
+
 ## 3. Technology decisions
 
 Initial stack:

@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Bell, BedDouble, Check, House, Lock, Map as MapIcon, MapPin, PiggyBank, Plane, Smartphone, Sparkles } from "lucide-react";
 
 import { DocumentsCard, HeroBadges, ItineraryDay, NowNext, PhoneToday, TogetherCards } from "@/components/landing/illustrations";
+import { HolidayLights, SantaHat, Snowfall } from "@/components/season/holiday";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
@@ -38,8 +39,9 @@ export default async function Home() {
       <header className="sticky top-0 z-20 border-b bg-background/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-[72px] sm:px-6">
           <Link href="/" className="flex items-center gap-2.5 text-[22px] font-extrabold tracking-tight">
-            <span className="flex size-9 items-center justify-center rounded-[10px] bg-primary text-primary-foreground" aria-hidden="true">
+            <span className="relative flex size-9 items-center justify-center rounded-[10px] bg-primary text-primary-foreground" aria-hidden="true">
               <Plane className="size-[18px]" />
+              <SantaHat />
             </span>
             Travio
           </Link>
@@ -71,7 +73,9 @@ export default async function Home() {
         </div>
       </header>
 
-      <main>
+      <main className="relative">
+        {/* Not in the sticky header: scrolls away instead of covering the text. */}
+        <HolidayLights className="absolute top-0" />
         <section className="mx-auto flex max-w-6xl flex-wrap items-center gap-14 px-4 pt-12 pb-20 sm:px-6 sm:pt-[72px] sm:pb-24">
           <div className="stagger flex min-w-0 flex-[1_1_440px] flex-col gap-6">
             <span className="flex w-fit items-center gap-1.5 rounded-full bg-secondary px-3 py-1.5 text-[13px] font-semibold text-secondary-foreground">
@@ -217,6 +221,7 @@ export default async function Home() {
         <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
           <div className="relative flex flex-col items-center gap-5 overflow-hidden rounded-[28px] bg-primary px-6 py-16 text-center text-primary-foreground">
             <Plane aria-hidden="true" strokeWidth={1} className="absolute -top-10 -right-14 size-80 text-white/10" />
+            <Snowfall />
             <h2 className="relative text-[clamp(32px,4.6vw,48px)] leading-tight font-extrabold tracking-tight">¿A dónde vas ahora?</h2>
             <p className="relative max-w-[520px] text-lg leading-relaxed text-white/90">
               Empieza con un nombre. Las fechas, las ciudades y los boletos pueden llegar después.
