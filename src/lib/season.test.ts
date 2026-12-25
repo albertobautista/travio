@@ -14,15 +14,14 @@ function seasonOn(year: number, month: number, day: number) {
 describe("SEASON_SCRIPT", () => {
   afterEach(() => vi.useRealTimers());
 
-  it("is on from December 1 to January 6", () => {
+  it("is on during December 2026", () => {
     expect(seasonOn(2026, 12, 1)).toBe("navidad");
     expect(seasonOn(2026, 12, 31)).toBe("navidad");
-    expect(seasonOn(2027, 1, 6)).toBe("navidad");
   });
 
-  it("is off the rest of the year", () => {
+  it("is off before, and for good from January 1", () => {
     expect(seasonOn(2026, 11, 30)).toBeUndefined();
-    expect(seasonOn(2027, 1, 7)).toBeUndefined();
-    expect(seasonOn(2027, 7, 15)).toBeUndefined();
+    expect(seasonOn(2027, 1, 1)).toBeUndefined();
+    expect(seasonOn(2027, 12, 15)).toBeUndefined();
   });
 });
