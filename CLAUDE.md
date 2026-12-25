@@ -88,7 +88,7 @@ Desktop (revised 2026-10-01, to stop repeating sections): the left sidebar only 
 
 ### Holiday touch (added 2026-12-25)
 
-December 1 to January 6 (device date): a hat on the logo, slow snow on the blue panels (login, landing) and a string of lights on the landing and My Trips. Turns on and off by itself (`src/lib/season.ts`, `navidad:` variant, `src/components/season/holiday.tsx`). The screens used during a trip stay undecorated.
+December 2026 only (device date; Alberto asked for it to go away after the month): a hat on the logo, slow snow on the blue panels (login, landing) and a string of lights on the landing and My Trips. Turns off by itself on January 1 (`src/lib/season.ts`, `navidad:` variant, `src/components/season/holiday.tsx`). The screens used during a trip stay undecorated.
 
 ## 3. Technology decisions
 

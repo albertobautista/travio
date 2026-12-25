@@ -3,7 +3,7 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
-/* Holiday decorations, December 1 to January 6 (src/lib/season.ts). */
+/* Holiday decorations, December 2026 only (src/lib/season.ts). */
 @custom-variant navidad (&:is([data-season="navidad"] *));
 
 @theme inline {
