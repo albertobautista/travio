@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Plus } from "lucide-react";
 
+import { HolidayLights } from "@/components/season/holiday";
 import { ActiveTripCard, NextTripCard, TripCard, type ActiveTripData, type TripCardData } from "@/components/trips/trip-card";
 import { Button } from "@/components/ui/button";
 import { daysLeftLabel, tripCountdownTarget, type CountdownTarget } from "@/lib/trips/countdown";
@@ -112,7 +113,12 @@ export default async function TripsPage() {
     <main className="stagger mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-6">
       <header className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          {firstName && <p className="text-sm text-muted-foreground">Hola, {firstName}</p>}
+          {firstName && (
+            <p className="text-sm text-muted-foreground">
+              Hola, {firstName}
+              <span className="hidden navidad:inline"> · Felices fiestas</span>
+            </p>
+          )}
           <h1 className="text-[28px] leading-tight font-bold tracking-tight">Mis viajes</h1>
         </div>
         <Button asChild size="lg" className="h-11 rounded-xl px-4">
@@ -122,6 +128,7 @@ export default async function TripsPage() {
           </Link>
         </Button>
       </header>
+      <HolidayLights className="-my-3" />
 
       {error ? (
         <p role="alert" className="text-destructive">
